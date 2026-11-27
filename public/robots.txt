@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cradleandtrailstours.com/sitemap.xml

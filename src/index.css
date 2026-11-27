@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body.printing-packing-sheet {
+    background: #ffffff !important;
+    color: #0a1931 !important;
+  }
+
+  body.printing-packing-sheet header,
+  body.printing-packing-sheet footer,
+  body.printing-packing-sheet .bg-\[\#D4AF37\],
+  body.printing-packing-sheet main > section:not(#packing),
+  body.printing-packing-sheet [data-testid="concierge-launcher-btn"],
+  body.printing-packing-sheet [role="dialog"] {
+    display: none !important;
+  }
+
+  body.printing-packing-sheet #packing {
+    display: block !important;
+    background: #ffffff !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}

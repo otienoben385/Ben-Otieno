@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly scoped traveler workspace preferences keyed by Firebase Auth UID (no PII stored here).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "preferredCurrency": {
+          "type": "string",
+          "enum": ["USD", "KES", "EUR", "GBP"]
+        },
+        "referralCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "savedPackageIds": {
+          "type": "array",
+          "description": "Up to 15 bookmarked tour package IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "preferredCurrency", "savedPackageIds", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII contact document under users/{userId}/private/contact accessible only to the owner or verified admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "BookingLead": {
+      "title": "BookingLead",
+      "description": "Authenticated safari booking lead persisted to Firestore for traveler history and admin CRM sales pipeline.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "packageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "packageTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "travelDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "travelers": {
+          "type": "integer"
+        },
+        "roomPreference": {
+          "type": "string",
+          "enum": ["shared", "private"]
+        },
+        "totalUsd": {
+          "type": "integer"
+        },
+        "depositUsd": {
+          "type": "integer"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["new_lead", "quote_sent", "deposit_pending", "confirmed_dispatch", "completed", "campaign_ready"]
+        },
+        "departureCity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "ref",
+        "guestName",
+        "contact",
+        "email",
+        "packageId",
+        "packageTitle",
+        "travelDate",
+        "travelers",
+        "roomPreference",
+        "totalUsd",
+        "depositUsd",
+        "stage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SafariDispatch": {
+      "title": "SafariDispatch",
+      "description": "4x4 safari dispatch manifest linking a driver-guide and vehicle to a scheduled departure.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "pickupTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "driverOrGuide": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "packageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "travelers": {
+          "type": "integer"
+        },
+        "dispatchStatus": {
+          "type": "string",
+          "enum": ["scheduled", "en_route", "completed"]
+        },
+        "sourceLeadRef": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "title",
+        "dateStr",
+        "pickupTime",
+        "location",
+        "driverOrGuide",
+        "packageId",
+        "travelers",
+        "dispatchStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Traveler non-PII profile preferences."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Isolated traveler PII contact info (email, phone)."
+    },
+    "/bookingLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/BookingLead" },
+      "description": "Persisted safari booking leads scoped to ownerUid and verified operations admins."
+    },
+    "/safariDispatches/{dispatchId}": {
+      "schema": { "$ref": "#/entities/SafariDispatch" },
+      "description": "4x4 safari dispatch manifests managed by verified operations admins."
+    }
+  }
+}

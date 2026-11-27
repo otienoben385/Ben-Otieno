@@ -1,0 +1,8 @@
+{
+  "name": "Kestrel & Compass",
+  "description": "Small-group and private guided journeys across Europe, Asia, Africa, and the Americas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
